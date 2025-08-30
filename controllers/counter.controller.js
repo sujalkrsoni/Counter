@@ -58,3 +58,16 @@ export const reset = async (req, res, io) => {
     res.status(500).json({ error: "Failed to reset count." });
   }
 };
+
+
+
+export const logsFile = (req, res) => {
+  const logPath = path.join(__dirname, "..", "logs", "logs.txt");
+
+  res.download(logPath, "logs.txt", (err) => {
+    if (err) {
+      console.error("Error downloading log file:", err);
+      res.status(500).json({ error: "Failed to download logs." });
+    }
+  });
+};
